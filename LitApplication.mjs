@@ -1,8 +1,10 @@
-import { html, render, TemplateResult, RenderOptions } from "lit-html";
+import { html, render } from "lit-html";
 
 export { html };
 
 /** @template Base  */
+/** @typedef {import("lit-html").TemplateResult} TemplateResult */
+/** @typedef {import("lit-html").RenderOptions} RenderOptions */
 
 /**
  * A mixin for applications to use lit-html for rendering.
@@ -51,8 +53,8 @@ export const LitHTMLApplicationMixin = (Base) => class extends Base {
 	 * @returns {Promise<TemplateResult>}                         - The content to display in the application
 	 */
 	async _renderHTML(context, options) {
-		if (this.template instanceof TemplateResult) return this.template;
 		if (typeof this.template === "function") return this.template(context, options);
+		if (typeof this.template === "object") return this.template;
 
 		throw new Error("Invalid template");
 	}
@@ -82,10 +84,9 @@ export class LitHTMLApplication extends LitHTMLApplicationMixin(foundry.applicat
 		super(options);
 
 		if      (!template)                          throw new Error("`template` option is required");
-
-		if      (typeof template === "function")     this.template = template.bind(this);
-		else if (template instanceof TemplateResult) this.template = () => template;
 		else if (typeof template === "string")       throw new Error("The `template` option may not be a string, don't forget to use the `html` template tag.");
+		else if (typeof template === "function")     this.template = template.bind(this);
+		else if (typeof template === "object")       this.template = () => template;
 		else                                         throw new Error("Invalid template");
 	}
 }
