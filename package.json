@@ -10,5 +10,8 @@
     ".": "./LitApplication.mjs"
   },
   "author": "zeel",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "lit-html": "^3.3.1"
+  }
 }
