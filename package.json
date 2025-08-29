@@ -1,0 +1,14 @@
+{
+  "name": "lit-application",
+  "version": "1.0.0",
+  "description": "An implementation of Foundry ApplicationV2 for rendering Lit-Html templates.",
+  "main": "LitApplication.mjs",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "exports": {
+    ".": "./LitApplication.mjs"
+  },
+  "author": "zeel",
+  "license": "MIT"
+}
