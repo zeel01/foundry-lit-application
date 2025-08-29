@@ -68,3 +68,24 @@ export const LitHTMLApplicationMixin = (Base) => class extends Base {
 	}
 }
 
+/**
+ * A lit-html application class for rendering lit-html templates.
+ */
+export class LitHTMLApplication extends LitHTMLApplicationMixin(foundry.applications.api.ApplicationV2) {
+	/**
+	 * @param {Object} options
+	 * @param {TemplateResult|(ApplicationRenderContext, RenderOptions) => TemplateResult} options.template - The template function to use for rendering or a TemplateResult.
+	 * @param {RenderOptions} options.litOptions                                                            - The options to pass to the lit-html render function
+	 * @param {foundry.applications.types.ApplicationConfiguration} options.options                         - Additional application options.
+	 */
+	constructor({ template, ...options }) {
+		super(options);
+
+		if      (!template)                          throw new Error("`template` option is required");
+
+		if      (typeof template === "function")     this.template = template.bind(this);
+		else if (template instanceof TemplateResult) this.template = () => template;
+		else if (typeof template === "string")       throw new Error("The `template` option may not be a string, don't forget to use the `html` template tag.");
+		else                                         throw new Error("Invalid template");
+	}
+}
